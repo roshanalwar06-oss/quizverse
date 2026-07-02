@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QuizVerse | Test Your Knowledge</title>
+<meta name="description" content="QuizVerse - A premium interactive quiz application covering 15 categories and 300+ questions." />
+
+<!-- Google Fonts: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Animated gradient background -->
+<div class="bg-gradient"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<div class="app-wrapper" id="appWrapper">
+
+  <!-- ============ HOME SCREEN ============ -->
+  <section class="screen home-screen active" id="homeScreen">
+    <div class="glass-card home-card">
+
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6C20 6 12 14 12 24c0 7 4 11 6 14 1.5 2 2 3 2 6v2h24v-2c0-3 .5-4 2-6 2-3 6-7 6-14 0-10-8-18-20-18Z" fill="url(#brainGrad)"/>
+            <path d="M32 6C20 6 12 14 12 24c0 7 4 11 6 14 1.5 2 2 3 2 6v2h24v-2c0-3 .5-4 2-6 2-3 6-7 6-14 0-10-8-18-20-18Z" stroke="white" stroke-width="1.5" stroke-opacity="0.4"/>
+            <path d="M32 10c-3 2-4 5-4 8s2 5 1 8-3 4-3 7" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            <path d="M32 10c3 2 4 5 4 8s-2 5-1 8 3 4 3 7" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            <circle cx="24" cy="18" r="1.6" fill="white"/>
+            <circle cx="40" cy="18" r="1.6" fill="white"/>
+            <circle cx="20" cy="26" r="1.6" fill="white"/>
+            <circle cx="44" cy="26" r="1.6" fill="white"/>
+            <rect x="24" y="46" width="16" height="6" rx="2" fill="url(#brainGrad)" stroke="white" stroke-width="1.2" stroke-opacity="0.5"/>
+            <defs>
+              <linearGradient id="brainGrad" x1="12" y1="6" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a855f7"/>
+                <stop offset="1" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="brand-title">Quiz<span>Verse</span></h1>
+        <p class="brand-subtitle">Challenge your mind across 15 categories &amp; 300+ questions</p>
+      </div>
+
+      <form id="setupForm" class="setup-form" autocomplete="off">
+
+        <div class="form-group">
+          <label for="playerName">Player Name</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12Zm0 2.4c-3.6 0-9.6 1.8-9.6 5.4v1.8c0 .5.4 1 1 1h17.2c.5 0 1-.4 1-1v-1.8c0-3.6-6-5.4-9.6-5.4Z" fill="currentColor"/></svg>
+            <input type="text" id="playerName" name="playerName" placeholder="Enter your name" required maxlength="24" />
+          </div>
+          <span class="field-error" id="nameError">Please enter your name to continue</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category</label>
+            <div class="select-wrap">
+              <select id="category" name="category" required>
+                <option value="" disabled selected>Choose category</option>
+              </select>
+              <svg class="select-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="difficulty">Difficulty</label>
+            <div class="select-wrap">
+              <select id="difficulty" name="difficulty" required>
+                <option value="" disabled selected>Choose difficulty</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+              <svg class="select-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="numQuestions">Number of Questions</label>
+          <div class="select-wrap">
+            <select id="numQuestions" name="numQuestions" required>
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+              <option value="20">20 Questions</option>
+            </select>
+            <svg class="select-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-start">
+          <span>Start Quiz</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <div class="home-footer">
+        <div class="stat-pill"><strong id="statCategories">15</strong><span>Categories</span></div>
+        <div class="stat-pill"><strong id="statQuestions">300+</strong><span>Questions</span></div>
+        <div class="stat-pill"><strong id="statHigh">0</strong><span>Your Best</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <section class="screen quiz-screen" id="quizScreen">
+    <div class="glass-card quiz-card">
+
+      <div class="quiz-header">
+        <div class="quiz-player">
+          <div class="avatar" id="quizAvatar">P</div>
+          <div>
+            <p class="quiz-player-name" id="quizPlayerName">Player</p>
+            <div class="badge-row">
+              <span class="badge badge-category" id="quizCategoryBadge">Category</span>
+              <span class="badge badge-difficulty" id="quizDifficultyBadge">Difficulty</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 80 80">
+            <circle class="timer-ring-bg" cx="40" cy="40" r="34"></circle>
+            <circle class="timer-ring-fg" id="timerRing" cx="40" cy="40" r="34"></circle>
+          </svg>
+          <span class="timer-value" id="timerValue">30</span>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-info">
+          <span id="questionCounter">Question 1 of 10</span>
+          <span id="scoreLive">Score: 0</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <h2 class="question-text" id="questionText">Loading question...</h2>
+      </div>
+
+      <div class="options-grid" id="optionsGrid">
+        <!-- Options injected by JS -->
+      </div>
+
+      <div class="quiz-footer">
+        <p class="feedback-text" id="feedbackText"></p>
+        <button class="btn btn-primary btn-next" id="nextBtn" disabled>
+          <span id="nextBtnLabel">Next Question</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <section class="screen result-screen" id="resultScreen">
+    <div class="glass-card result-card">
+
+      <div class="result-grade-wrap">
+        <div class="grade-circle" id="gradeCircle">
+          <span id="gradeLetter">A+</span>
+        </div>
+        <h2 class="result-title">Quiz Complete!</h2>
+        <p class="result-subtitle" id="resultSubtitle">Great job, Player!</p>
+      </div>
+
+      <div class="result-stats-grid">
+        <div class="result-stat">
+          <span class="result-stat-label">Player</span>
+          <span class="result-stat-value" id="resultPlayer">-</span>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-label">Category</span>
+          <span class="result-stat-value" id="resultCategory">-</span>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-label">Difficulty</span>
+          <span class="result-stat-value" id="resultDifficulty">-</span>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-label">Score</span>
+          <span class="result-stat-value" id="resultScore">0 / 0</span>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-label">Percentage</span>
+          <span class="result-stat-value" id="resultPercentage">0%</span>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-label">High Score</span>
+          <span class="result-stat-value" id="resultHighScore">0%</span>
+        </div>
+      </div>
+
+      <div class="result-highscore-banner" id="newHighScoreBanner">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 6.6L22 9.5l-5 4.9 1.2 7.1L12 18l-6.2 3.5L7 14.4 2 9.5l7.1-.9L12 2Z" fill="currentColor"/></svg>
+        New High Score!
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-secondary" id="reviewBtn">Review Answers</button>
+        <button class="btn btn-primary" id="playAgainBtn">
+          <span>Play Again</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 4v6h6M20 20v-6h-6M20 9a8 8 0 0 0-14.6-3.2M4 15a8 8 0 0 0 14.6 3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card review-card" id="reviewCard" hidden>
+      <div class="review-header">
+        <h3>Answer Review</h3>
+        <button class="icon-btn" id="closeReviewBtn" aria-label="Close review">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
